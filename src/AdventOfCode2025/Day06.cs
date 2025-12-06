@@ -41,46 +41,37 @@ namespace AdventOfCode2025
         [Fact]
         public void Part2()
         {
+            long result = 0;
             Grid2<char> puzzle = PuzzleFile.ReadAsGrid("Day06.txt");
-            List<MathProblem> list = new List<MathProblem>();
-            MathProblem? current = null;
+
+            char op = default;
+            long temp = 0;
 
             foreach (Grid2Column<char> column in puzzle.Columns)
             {
-                char op = column[column.Count - 1];
-
-                if (op != ' ')
+                if (column[column.Count - 1] != ' ')
                 {
-                    current = new MathProblem();
-                    current.Operator = op;
+                    op = column[column.Count - 1];
+                    result += temp;
+                    temp = (op == '*') ? 1 : 0;
                 }
 
-                int value = 0;
+                string value = new string(column.Take(column.Count - 1).ToArray());
 
-                for (int i = 0; i < column.Count - 1; i++)
+                if (!string.IsNullOrWhiteSpace(value))
                 {
-                    if (column[i] != ' ')
+                    if (op == '*')
                     {
-                        value *= 10;
-                        value += int.Parse(column[i].ToString());
+                        temp *= int.Parse(value);
                     }
-                }
-
-                if (value > 0)
-                {
-                    current!.Numbers.Add(value);
-                }
-                else
-                {
-                    list.Add(current!);
-                    current = null;
+                    else
+                    {
+                        temp += int.Parse(value);
+                    }
                 }
             }
 
-            list.Add(current!);
-            current = null;
-
-            long result = Sum(list);
+            result += temp;
 
             Assert.Equal(11299263623062, result);
         }
