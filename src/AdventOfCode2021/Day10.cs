@@ -30,7 +30,7 @@ namespace AdventOfCode2021
                                     .Select(line => Parse(line))
                                     .Where(result => result.FirstInvalidChar == 0)
                                     .Select(result => result.RestOfLine.Aggregate(0L, (score, ch) => (score * 5) + completionCharScores[ch]))
-                                    .OrderBy(x => x)
+                                    .Order()
                                     .ToList();
 
             long result = scores[scores.Count / 2];

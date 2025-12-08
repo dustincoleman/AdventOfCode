@@ -136,7 +136,7 @@
                 }
             }
 
-            string result = string.Join(',', swappedOutputs.OrderBy(s => s));
+            string result = string.Join(',', swappedOutputs.Order());
             Assert.Equal("hnv,hth,kfm,tqr,vmv,z07,z20,z28", result);
         }
 

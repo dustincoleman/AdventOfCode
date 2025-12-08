@@ -46,7 +46,7 @@ namespace AdventOfCode2021
             long result = Points.All(bounds)
                                 .Where(point => grid.Adjacent(point).All(value => value > grid[point]))
                                 .Select(point => SizeOfBasin(point, grid, new bool[bounds.X, bounds.Y]))
-                                .OrderByDescending(i => i)
+                                .OrderDescending()
                                 .Take(3)
                                 .Aggregate((x, y) => x * y);
 

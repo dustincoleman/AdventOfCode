@@ -22,7 +22,7 @@
 
                         if (comp2.Connections.Contains(comp3))
                         {
-                            sets.Add(string.Join(',', new[] { comp1.Name, connections[i].Name, connections[j].Name }.OrderBy(s => s)));
+                            sets.Add(string.Join(',', new[] { comp1.Name, connections[i].Name, connections[j].Name }.Order()));
                         }
                     }
                 }
@@ -61,7 +61,7 @@
                     }
                 }
 
-                sets.Add(string.Join(',', candidates.Where(c => c != null).Select(c => c.Name).OrderBy(n => n)));
+                sets.Add(string.Join(',', candidates.Where(c => c != null).Select(c => c.Name).Order()));
             }
 
             string result = sets.OrderByDescending(s => s.Length).First();
