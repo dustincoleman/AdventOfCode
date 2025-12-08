@@ -1,5 +1,4 @@
-﻿
-namespace AdventOfCode2025
+﻿namespace AdventOfCode2025
 {
     public class Day06
     {
