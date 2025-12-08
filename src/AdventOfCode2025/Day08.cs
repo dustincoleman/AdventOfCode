@@ -7,14 +7,14 @@ namespace AdventOfCode2025
         [Fact]
         public void Part1()
         {
-            List<JunctionBox> boxes = File.ReadAllLines("Day08.txt").Select(line => new JunctionBox() { Location = Point3.Parse(line) }).ToList();
+            List<Point3> boxes = File.ReadAllLines("Day08.txt").Select(line => Point3.Parse(line)).ToList();
             List<PotentialEdge> potentialEdges = new List<PotentialEdge>();
 
-            double Dist(JunctionBox first, JunctionBox second)
+            double Dist(Point3 first, Point3 second)
             {
-                long x = Math.Abs(second.Location.X - first.Location.X);
-                long y = Math.Abs(second.Location.Y - first.Location.Y);
-                long z = Math.Abs(second.Location.Z - first.Location.Z);
+                long x = Math.Abs(second.X - first.X);
+                long y = Math.Abs(second.Y - first.Y);
+                long z = Math.Abs(second.Z - first.Z);
                 return Math.Sqrt((x * x) + (y * y) + (z * z));
             }
 
@@ -34,20 +34,20 @@ namespace AdventOfCode2025
             {
                 PotentialEdge edge = potentialEdges[i];
 
-                Point3Set? firstSet = sets.FirstOrDefault(s => s.Contains(edge.First.Location));
-                Point3Set? secondSet = sets.FirstOrDefault(s => s.Contains(edge.Second.Location));
+                Point3Set? firstSet = sets.FirstOrDefault(s => s.Contains(edge.First));
+                Point3Set? secondSet = sets.FirstOrDefault(s => s.Contains(edge.Second));
 
                 if (firstSet == null && secondSet == null)
                 {
-                    sets.Add([edge.First.Location, edge.Second.Location]);
+                    sets.Add([edge.First, edge.Second]);
                 }
                 else if (firstSet == null)
                 {
-                    secondSet!.Add(edge.First.Location);
+                    secondSet!.Add(edge.First);
                 }
                 else if (secondSet == null)
                 {
-                    firstSet!.Add(edge.Second.Location);
+                    firstSet!.Add(edge.Second);
                 }
                 else if (firstSet != secondSet)
                 {
@@ -70,14 +70,14 @@ namespace AdventOfCode2025
         [Fact]
         public void Part2()
         {
-            List<JunctionBox> boxes = File.ReadAllLines("Day08.txt").Select(line => new JunctionBox() { Location = Point3.Parse(line) }).ToList();
+            List<Point3> boxes = File.ReadAllLines("Day08.txt").Select(line => Point3.Parse(line)).ToList();
             List<PotentialEdge> potentialEdges = new List<PotentialEdge>();
 
-            double Dist(JunctionBox first, JunctionBox second)
+            double Dist(Point3 first, Point3 second)
             {
-                long x = Math.Abs(second.Location.X - first.Location.X);
-                long y = Math.Abs(second.Location.Y - first.Location.Y);
-                long z = Math.Abs(second.Location.Z - first.Location.Z);
+                long x = Math.Abs(second.X - first.X);
+                long y = Math.Abs(second.Y - first.Y);
+                long z = Math.Abs(second.Z - first.Z);
                 return Math.Sqrt((x * x) + (y * y) + (z * z));
             }
 
@@ -98,20 +98,20 @@ namespace AdventOfCode2025
             {
                 PotentialEdge edge = potentialEdges[i];
 
-                Point3Set? firstSet = sets.FirstOrDefault(s => s.Contains(edge.First.Location));
-                Point3Set? secondSet = sets.FirstOrDefault(s => s.Contains(edge.Second.Location));
+                Point3Set? firstSet = sets.FirstOrDefault(s => s.Contains(edge.First));
+                Point3Set? secondSet = sets.FirstOrDefault(s => s.Contains(edge.Second));
 
                 if (firstSet == null && secondSet == null)
                 {
-                    sets.Add([edge.First.Location, edge.Second.Location]);
+                    sets.Add([edge.First, edge.Second]);
                 }
                 else if (firstSet == null)
                 {
-                    secondSet!.Add(edge.First.Location);
+                    secondSet!.Add(edge.First);
                 }
                 else if (secondSet == null)
                 {
-                    firstSet!.Add(edge.Second.Location);
+                    firstSet!.Add(edge.Second);
                 }
                 else if (firstSet != secondSet)
                 {
@@ -122,7 +122,7 @@ namespace AdventOfCode2025
 
                 if (sets.Count == 1 && sets[0].Count == boxes.Count)
                 {
-                    result = edge.First.Location.X * edge.Second.Location.X;
+                    result = edge.First.X * edge.Second.X;
                     break;
                 }
             }
@@ -130,15 +130,10 @@ namespace AdventOfCode2025
             Assert.Equal(78894156, result);
         }
 
-        private class JunctionBox
-        {
-            internal Point3 Location;
-        }
-
         private class PotentialEdge : IComparable<PotentialEdge>
         {
-            internal JunctionBox First;
-            internal JunctionBox Second;
+            internal Point3 First;
+            internal Point3 Second;
             internal double Distance;
 
             public int CompareTo(PotentialEdge? other)
