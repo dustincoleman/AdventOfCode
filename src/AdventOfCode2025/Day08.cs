@@ -57,12 +57,7 @@ namespace AdventOfCode2025
                 }
             }
 
-            int result = 1;
-
-            foreach (int size in sets.Select(s => s.Count).OrderByDescending(i => i).Take(3))
-            {
-                result *= size;
-            }
+            int result = sets.Select(s => s.Count).OrderDescending().Take(3).Aggregate((x, y) => x * y);
 
             Assert.Equal(66640, result);
         }
