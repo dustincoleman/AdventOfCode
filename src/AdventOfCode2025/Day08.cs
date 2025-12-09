@@ -1,4 +1,6 @@
-﻿namespace AdventOfCode2025
+﻿using System.Diagnostics;
+
+namespace AdventOfCode2025
 {
     public class Day08
     {
@@ -64,7 +66,7 @@
         public void Part2()
         {
             List<Point3> boxes = File.ReadAllLines("Day08.txt").Select(line => Point3.Parse(line)).ToList();
-            List<PotentialEdge> potentialEdges = new List<PotentialEdge>();
+            List<PotentialEdge> potentialEdges = new List<PotentialEdge>(boxes.Count * boxes.Count - 1);
 
             double Dist(Point3 first, Point3 second)
             {
@@ -82,14 +84,13 @@
                 }
             }
 
-            potentialEdges.Sort();
-
             List<Point3Set> sets = new List<Point3Set>();
+            PriorityQueue<PotentialEdge, double> queue = new PriorityQueue<PotentialEdge, double>(potentialEdges.Select(e => (e, e.Distance)));
             long result = 0;
 
             for (int i = 0; i < potentialEdges.Count; i++)
             {
-                PotentialEdge edge = potentialEdges[i];
+                PotentialEdge edge = queue.Dequeue();
 
                 Point3Set? firstSet = sets.FirstOrDefault(s => s.Contains(edge.First));
                 Point3Set? secondSet = sets.FirstOrDefault(s => s.Contains(edge.Second));
@@ -121,6 +122,93 @@
             }
 
             Assert.Equal(78894156, result);
+        }
+
+        // [Fact]
+        void Part2Chuck()
+        {
+            List<Point3<long>> points = File.ReadAllLines("Day08.txt").Select(line => Point3<long>.Parse(line)).ToList();
+            List<((int i, int j), double dist)> distances = new List<((int i, int j), double dist)>(points.Count * points.Count - 1);
+
+            for (int i = 0; i < points.Count - 1; i++)
+            {
+                for (int j = i + 1; j < points.Count; j++)
+                {
+                    Point3<long> p0 = points[i];
+                    Point3<long> p1 = points[j];
+                    Point3<long> diff = p0 - p1;
+                    Point3<long> squared = new Point3<long>(diff.X * diff.X, diff.Y * diff.Y, diff.Z * diff.Z);
+                    double dist = Math.Sqrt(squared.X + squared.Y + squared.Z);
+                    distances.Add(((i, j), dist));
+                }
+            }
+
+            PriorityQueue<(int i, int j), double> queue = new PriorityQueue<(int i, int j), double>(
+                distances.Select(d => (d.Item1, d.Item2)));
+
+            List<List<int>> sets = new List<List<int>>();
+            int?[] lookup = new int?[points.Count];
+            long answer = 0;
+
+            while (queue.TryDequeue(out var element, out _))
+            {
+                (int i, int j) = element;
+                int? iSetIdx = lookup[i];
+                int? jSetIdx = lookup[j];
+
+                int setIdx;
+                switch ((iSetIdx, jSetIdx))
+                {
+                    case (null, null):
+                        setIdx = sets.Count;
+                        sets.Add(new List<int> { i, j });
+                        lookup[i] = setIdx;
+                        lookup[j] = setIdx;
+                        break;
+
+                    case (int iIdx, null):
+                        sets[iIdx].Add(j);
+                        lookup[j] = iIdx;
+                        setIdx = iIdx;
+                        break;
+
+                    case (null, int jIdx):
+                        sets[jIdx].Add(i);
+                        lookup[i] = jIdx;
+                        setIdx = jIdx;
+                        break;
+
+                    case (int iIdx, int jIdx):
+                        if (iIdx == jIdx)
+                        {
+                            continue;
+                        }
+
+                        (int src, int dst) = sets[iIdx].Count < sets[jIdx].Count
+                            ? (iIdx, jIdx)
+                            : (jIdx, iIdx);
+
+                        List<int> srcVec = sets[src];
+                        List<int> dstVec = sets[dst];
+
+                        foreach (var idx in srcVec)
+                        {
+                            lookup[idx] = dst;
+                        }
+                        dstVec.AddRange(srcVec);
+                        srcVec.Clear();
+                        setIdx = dst;
+                        break;
+                }
+
+                if (sets[setIdx].Count == points.Count)
+                {
+                    answer = points[i].X * points[j].X;
+                    break;
+                }
+            }
+
+            Assert.Equal(78894156, answer);
         }
 
         private class PotentialEdge : IComparable<PotentialEdge>
