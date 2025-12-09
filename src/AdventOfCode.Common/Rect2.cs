@@ -23,19 +23,19 @@ namespace AdventOfCode.Common
                 new Point2(Math.Max(p1.X, p2.X), Math.Max(p1.Y, p2.Y)));
         }
 
-        internal bool Contains(Rect2 other)
+        public bool Contains(Rect2 other)
         {
             return (this.Lower <= other.Lower && this.Upper >= other.Upper);
         }
 
-        internal bool Intersects(Rect2 other)
+        public bool Intersects(Rect2 other)
         {
             Point2 lowerMax = Point2.Max(this.Lower, other.Lower);
             Point2 upperMin = Point2.Min(this.Upper, other.Upper);
             return (upperMin >= lowerMax);
         }
 
-        internal bool Intersects(Rect2 other, out Rect2 intersection)
+        public bool Intersects(Rect2 other, out Rect2 intersection)
         {
             Point2 lowerMax = Point2.Max(this.Lower, other.Lower);
             Point2 upperMin = Point2.Min(this.Upper, other.Upper);
