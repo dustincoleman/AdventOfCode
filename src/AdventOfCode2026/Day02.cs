@@ -7,12 +7,12 @@ namespace AdventOfCode2026
         [Fact]
         public void Part1()
         {
-            Dictionary<string, int> map = ComputeDistances();
+            Dictionary<(char, char), int> map = ComputeDistances();
             char pos = 'r';
             int answer = 0;
             foreach (char next in File.ReadAllText("Day02.txt"))
             {
-                answer += map[new string([pos, next])];
+                answer += map[(pos, next)];
                 pos = next;
             }
 
@@ -26,7 +26,7 @@ namespace AdventOfCode2026
 
             Dictionary<char, Stack<char>> paths = ComputeMaxPaths();
             Dictionary<char, int> counts = program.Counts();
-            Dictionary<string, int> map = ComputeDistances();
+            Dictionary<(char, char), int> map = ComputeDistances();
 
             char pos = 'r';
             int answer = 0;
@@ -41,7 +41,7 @@ namespace AdventOfCode2026
                     next = paths[pos].Peek();
                 }
                 
-                answer += map[new string([pos, next])];
+                answer += map[(pos, next)];
                 counts[next]--;
                 pos = next;
             }
@@ -49,15 +49,15 @@ namespace AdventOfCode2026
             Assert.Equal(6313, answer);
         }
 
-        private Dictionary<string, int> ComputeDistances()
+        private Dictionary<(char, char), int> ComputeDistances()
         {
             string waypoints = "roygbv";
-            Dictionary<string, int> map = new();
+            Dictionary<(char, char), int> map = new();
             for (int pos = 0; pos < waypoints.Length; pos++)
             {
                 for (int i = 1; i <= waypoints.Length; i++)
                 {
-                    map.Add(new string([waypoints[pos], waypoints[(pos + i) % waypoints.Length]]), i);
+                    map.Add((waypoints[pos], waypoints[(pos + i) % waypoints.Length]), i);
                 }
             }
             return map;
