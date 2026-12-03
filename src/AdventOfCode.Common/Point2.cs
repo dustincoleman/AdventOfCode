@@ -48,6 +48,10 @@ namespace AdventOfCode.Common
 
         public T Manhattan() => T.Abs(X) + T.Abs(Y);
 
+        public T Min() => T.Min(X, Y);
+
+        public T Max() => T.Max(X, Y);
+
         public bool IsUniform() => (X == Y);
 
         public bool Equals(Point2<T> other) => (this == other);
