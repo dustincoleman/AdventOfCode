@@ -15,11 +15,9 @@ public class Day03
                 int bound = (puzzle.Bounds - pos).Min();
                 for (int width = 1; width < bound; width++)
                 {
-                    Point2 p2 = pos + (width, 0);
-                    Point2 p3 = pos + (0, width);
-                    Point2 p4 = pos + width;
-
-                    if (puzzle[p2] == '#' && puzzle[p3] == '#' && puzzle[p4] == '#')
+                    if (puzzle[pos + (width, 0)] == '#' && 
+                        puzzle[pos + (0, width)] == '#' && 
+                        puzzle[pos + width] == '#')
                     {
                         answer++;
                     }
@@ -44,18 +42,12 @@ public class Day03
             {
                 for (int rotate = 0; rotate < width; rotate++)
                 {
-                    Point2 p1 = pos + (rotate, 0);
-
-                    if (puzzle[p1] == '#')
+                    if (puzzle[pos + (rotate, 0)] == '#' && 
+                        puzzle[pos + (width, rotate)] == '#' && 
+                        puzzle[pos + (0, width - rotate)] == '#' && 
+                        puzzle[pos + (width - rotate, width)] == '#')
                     {
-                        Point2 p2 = pos + (width, rotate);
-                        Point2 p3 = pos + (0, width - rotate);
-                        Point2 p4 = pos + (width - rotate, width);
-
-                        if (puzzle[p2] == '#' && puzzle[p3] == '#' && puzzle[p4] == '#')
-                        {
-                            answer++;
-                        }
+                        answer++;
                     }
                 }
             }
