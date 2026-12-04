@@ -25,15 +25,11 @@ public class Day04
     {
         for (int len = 1; true; len++)
         {
+            int pos = 0;
             char[] buffer = new char[len];
-
-            for (int pos = 0; true; pos++)
+            
+            for (; pos < code.Length; pos++)
             {
-                if (pos >= code.Length)
-                {
-                    return len;
-                }
-
                 if (code[pos] != '?')
                 {
                     if (buffer[pos % len] != '\0' && code[pos] != buffer[pos % len])
@@ -43,6 +39,11 @@ public class Day04
 
                     buffer[pos % len] = code[pos];
                 }
+            }
+
+            if (pos == code.Length)
+            {
+                return len;
             }
         }
 
