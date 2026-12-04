@@ -79,12 +79,15 @@ namespace AdventOfCode.Common
         {
             byte mask = byte.MaxValue;
 
-            // Shift left to size to length
-            mask <<= (8 - length);
+            unchecked
+            {
+                // Shift left to size to length
+                mask <<= (8 - length);
 
-            // Shift right into position
-            mask >>= offset;
-
+                // Shift right into position
+                mask >>= offset;
+            }
+            
             return mask;
         }
     }

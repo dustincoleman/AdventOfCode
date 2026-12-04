@@ -15,7 +15,6 @@ namespace AdventOfCode.Common
     {
         private readonly T[,] grid;
         private readonly Func<Point2, Point2> pointTransform;
-        private readonly Func<T, T> valueTransform;
 
         private int? hashcode;
 
@@ -30,24 +29,18 @@ namespace AdventOfCode.Common
             this.Bounds = bounds;
         }
 
-        protected Grid2(T[,] grid, Point2 bounds)
-            : this(grid, bounds, pointTransform: null, valueTransform: null)
-        {
-        }
-
-        private Grid2(T[,] grid, Point2 bounds, Func<Point2, Point2> pointTransform, Func<T, T> valueTransform)
+        private Grid2(T[,] grid, Point2 bounds, Func<Point2, Point2> pointTransform)
         {
             this.grid = grid;
             this.Bounds = bounds;
             this.pointTransform = pointTransform;
-            this.valueTransform = valueTransform;
         }
 
         public static Grid2<T> Copy(Grid2<T> copyFrom, Func<T, T> factory = null)
         {
             factory ??= cell => cell;
 
-            Grid2<T> copyTo = new Grid2<T>(new T[copyFrom.Bounds.X, copyFrom.Bounds.Y], copyFrom.Bounds, copyFrom.pointTransform, copyFrom.valueTransform);
+            Grid2<T> copyTo = new Grid2<T>(new T[copyFrom.Bounds.X, copyFrom.Bounds.Y], copyFrom.Bounds, copyFrom.pointTransform);
             copyTo.hashcode = copyFrom.hashcode;
 
             foreach (Point2 point in copyFrom.AllPoints)
@@ -73,20 +66,10 @@ namespace AdventOfCode.Common
                     point = this.pointTransform(point);
                 }
                 
-                if (this.valueTransform != null)
-                {
-                    return this.valueTransform(this.grid[point.X, point.Y]);
-                }
-
                 return this.grid[point.X, point.Y];
             }
             set
             {
-                if (this.valueTransform != null)
-                {
-                    throw new InvalidOperationException("Cannot set values on a transformed grid");
-                }
-
                 if (this.pointTransform != null)
                 {
                     point = this.pointTransform(point);
@@ -303,17 +286,22 @@ namespace AdventOfCode.Common
             return new Grid2<T>(
                 this.grid, 
                 newBounds, 
-                (this.pointTransform != null) ? p => transpose(this.pointTransform(p)) : transpose, 
-                this.valueTransform);
+                (this.pointTransform != null) ? p => transpose(this.pointTransform(p)) : transpose);
         }
 
         public Grid2<T> Transform(Func<T, T> transform)
         {
-            return new Grid2<T>(
-                this.grid, 
-                this.Bounds, 
-                this.pointTransform,
-                (this.valueTransform != null) ? v => transform(this.valueTransform(v)) : transform);
+            return Grid2<T>.Copy(this, transform);
+        }
+
+        public T[,] ToArray()
+        {
+            T[,] arr = new T[Bounds.X, Bounds.Y];
+            foreach (Point2 p in AllPoints)
+            {
+                arr[p.X, p.Y] = this[p];
+            }
+            return arr;
         }
 
         public DataTable ToDataTable()
