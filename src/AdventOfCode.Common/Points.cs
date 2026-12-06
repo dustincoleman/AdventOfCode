@@ -18,6 +18,20 @@ namespace AdventOfCode.Common
             }
         }
 
+        public static IEnumerable<Point2<T>> AllIn<T>(Point2<T> origin, Point2<T> bounds) where T : INumber<T>
+        {
+            T xSign = (bounds.X >= T.Zero) ? T.One : -T.One;
+            T ySign = (bounds.Y >= T.Zero) ? T.One : -T.One;
+
+            for (T y = T.Abs(origin.Y); y < bounds.Y; y++)
+            {
+                for (T x = T.Abs(origin.X); x < bounds.X; x++)
+                {
+                    yield return new Point2<T>(x * xSign, y * ySign);
+                }
+            }
+        }
+
         public static IEnumerable<Point2<T>> Line<T>(Point2<T> left, Point2<T> right) where T : INumber<T>
         {
             Point2<T> step;
