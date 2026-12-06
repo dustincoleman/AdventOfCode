@@ -222,7 +222,7 @@ namespace AdventOfCode.Common
             return newGrid;
         }
 
-        public IEnumerable<Grid2<T>> Permutations()
+        public IEnumerable<Grid2<T>> Orientations()
         {
             Grid2<T> current;
 

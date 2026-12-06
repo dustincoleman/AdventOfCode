@@ -72,7 +72,7 @@ namespace AdventOfCodeOther
 
         private Grid2<bool> EnhancePiece(Grid2<bool> piece, Dictionary<Grid2<bool>, Grid2<bool>> rules)
         {
-            foreach (Grid2<bool> permutation in piece.Permutations())
+            foreach (Grid2<bool> permutation in piece.Orientations())
             {
                 if (rules.TryGetValue(permutation, out Grid2<bool> result))
                 {
