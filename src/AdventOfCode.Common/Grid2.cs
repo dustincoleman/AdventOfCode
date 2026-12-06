@@ -231,11 +231,6 @@ namespace AdventOfCode.Common
             yield return (current = current.Rotate());
             yield return (current = current.Rotate());
 
-            yield return (current = this.FlipHorizontal());
-            yield return (current = current.Rotate());
-            yield return (current = current.Rotate());
-            yield return (current = current.Rotate());
-
             yield return (current = this.FlipVertical());
             yield return (current = current.Rotate());
             yield return (current = current.Rotate());
