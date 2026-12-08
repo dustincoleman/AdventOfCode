@@ -4,7 +4,7 @@ namespace AdventOfCode.Common
 {
     public static class Points
     {
-        public static IEnumerable<Point2<T>> All<T>(Point2<T> bounds) where T : INumber<T>
+        public static IEnumerable<Point2<T>> All<T>(Point2<T> bounds) where T : INumber<T>, IMinMaxValue<T>
         {
             T xSign = (bounds.X >= T.Zero) ? T.One : -T.One;
             T ySign = (bounds.Y >= T.Zero) ? T.One : -T.One;
@@ -18,7 +18,7 @@ namespace AdventOfCode.Common
             }
         }
 
-        public static IEnumerable<Point2<T>> AllIn<T>(Point2<T> origin, Point2<T> bounds) where T : INumber<T>
+        public static IEnumerable<Point2<T>> AllIn<T>(Point2<T> origin, Point2<T> bounds) where T : INumber<T>, IMinMaxValue<T>
         {
             T xSign = (bounds.X >= T.Zero) ? T.One : -T.One;
             T ySign = (bounds.Y >= T.Zero) ? T.One : -T.One;
@@ -32,7 +32,7 @@ namespace AdventOfCode.Common
             }
         }
 
-        public static IEnumerable<Point2<T>> Line<T>(Point2<T> left, Point2<T> right) where T : INumber<T>
+        public static IEnumerable<Point2<T>> Line<T>(Point2<T> left, Point2<T> right) where T : INumber<T>, IMinMaxValue<T>
         {
             Point2<T> step;
 

@@ -2,7 +2,7 @@
 
 namespace AdventOfCode.Common
 {
-    public struct Point3<T> : IEquatable<Point3<T>> where T : INumber<T>
+    public struct Point3<T> : IEquatable<Point3<T>> where T : INumber<T>, IMinMaxValue<T>
     {
         public static readonly Point3<T> Zero = new Point3<T>(T.Zero, T.Zero, T.Zero);
         public static readonly Point3<T> One = new Point3<T>(T.One, T.One, T.One);
@@ -70,7 +70,7 @@ namespace AdventOfCode.Common
 
         public override int GetHashCode() => HashCode.Combine(X, Y, Z);
 
-        public Point3<U> As<U>() where U : INumber<U> => new Point3<U>(U.CreateChecked(X), U.CreateChecked(Y), U.CreateChecked(Z));
+        public Point3<U> As<U>() where U : INumber<U>, IMinMaxValue<U> => new Point3<U>(U.CreateChecked(X), U.CreateChecked(Y), U.CreateChecked(Z));
 
         public static Point3<T> operator +(Point3<T> p) => p;
         public static Point3<T> operator -(Point3<T> p) => new Point3<T>(-p.X, -p.Y, -p.Z);

@@ -2,12 +2,14 @@
 
 namespace AdventOfCode.Common
 {
-    public struct Point2<T> : IEquatable<Point2<T>> where T : INumber<T>
+    public struct Point2<T> : IEquatable<Point2<T>> where T : INumber<T>, IMinMaxValue<T>
     {
         public static readonly Point2<T> Zero = new Point2<T>(T.Zero, T.Zero);
         public static readonly Point2<T> One = new Point2<T>(T.One, T.One);
         public static readonly Point2<T> UnitX = new Point2<T>(T.One, T.Zero);
         public static readonly Point2<T> UnitY = new Point2<T>(T.Zero, T.One);
+        public static readonly Point2<T> MinValue = new Point2<T>(T.MinValue, T.MinValue);
+        public static readonly Point2<T> MaxValue = new Point2<T>(T.MaxValue, T.MaxValue);
 
         public readonly T X;
         public readonly T Y;
@@ -52,6 +54,8 @@ namespace AdventOfCode.Common
 
         public T Max() => T.Max(X, Y);
 
+        public Point2<T> Abs() => (T.Abs(X), T.Abs(Y));
+
         public bool IsUniform() => (X == Y);
 
         public bool Equals(Point2<T> other) => (this == other);
@@ -60,7 +64,7 @@ namespace AdventOfCode.Common
 
         public override int GetHashCode() => HashCode.Combine(X, Y);
 
-        public Point2<U> As<U>() where U : INumber<U> => new Point2<U>(U.CreateChecked(X), U.CreateChecked(Y));
+        public Point2<U> As<U>() where U : INumber<U>, IMinMaxValue<U> => new Point2<U>(U.CreateChecked(X), U.CreateChecked(Y));
 
         public static Point2<T> operator +(Point2<T> p) => p;
         public static Point2<T> operator +(Point2<T> p, T i) => new Point2<T>(p.X + i, p.Y + i);
@@ -90,5 +94,10 @@ namespace AdventOfCode.Common
 
         public static implicit operator (T X, T Y)(Point2<T> point) => (point.X, point.Y);
         public static implicit operator Point2<T>((T X, T Y) pair) => new Point2<T>(pair.X, pair.Y);
+
+        public override string ToString()
+        {
+            return $"{X},{Y}";
+        }
     }
 }

@@ -3,7 +3,7 @@ using System.Numerics;
 
 namespace AdventOfCode.Common
 {
-    public struct Line2<T> : IEquatable<Line2<T>> where T : INumber<T>
+    public struct Line2<T> : IEquatable<Line2<T>> where T : INumber<T>, IMinMaxValue<T>
     {
         public readonly Point2<T> First;
         public readonly Point2<T> Second;

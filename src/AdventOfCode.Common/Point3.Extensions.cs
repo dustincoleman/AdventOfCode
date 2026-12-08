@@ -9,7 +9,7 @@ namespace AdventOfCode.Common
 {
     public static class Point3Extensions
     {
-        public static IEnumerable<Point3<T>> Adjacent<T>(this Point3<T> pt) where T : INumber<T>
+        public static IEnumerable<Point3<T>> Adjacent<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T>
         {
             yield return pt - Point3<T>.UnitX;
             yield return pt - Point3<T>.UnitY;
@@ -19,7 +19,7 @@ namespace AdventOfCode.Common
             yield return pt + Point3<T>.UnitZ;
         }
 
-        public static Point3<T> Orient<T>(this Point3<T> pt, Orientation3 orientation) where T : INumber<T>
+        public static Point3<T> Orient<T>(this Point3<T> pt, Orientation3 orientation) where T : INumber<T>, IMinMaxValue<T>
         {
             switch (orientation)
             {
@@ -82,17 +82,17 @@ namespace AdventOfCode.Common
             }
         }
 
-        public static Point3<T> RotateXClockwise<T>(this Point3<T> pt) where T : INumber<T> => new Point3<T>(pt.X, -pt.Z, pt.Y);
-        public static Point3<T> RotateXCounterclockwise<T>(this Point3<T> pt) where T : INumber<T> => new Point3<T>(pt.X, pt.Z, -pt.Y);
-        public static Point3<T> RotateX180Degrees<T>(this Point3<T> pt) where T : INumber<T> => new Point3<T>(pt.X, -pt.Y, -pt.Z);
-        public static Point3<T> RotateYClockwise<T>(this Point3<T> pt) where T : INumber<T> => new Point3<T>(-pt.Z, pt.Y, pt.X);
-        public static Point3<T> RotateYCounterclockwise<T>(this Point3<T> pt) where T : INumber<T> => new Point3<T>(pt.Z, pt.Y, -pt.X);
-        public static Point3<T> RotateY180Degrees<T>(this Point3<T> pt) where T : INumber<T> => new Point3<T>(-pt.X, pt.Y, -pt.Z);
-        public static Point3<T> RotateZClockwise<T>(this Point3<T> pt) where T : INumber<T> => new Point3<T>(pt.Y, -pt.X, pt.Z);
-        public static Point3<T> RotateZCounterclockwise<T>(this Point3<T> pt) where T : INumber<T> => new Point3<T>(-pt.Y, pt.X, pt.Z);
-        public static Point3<T> RotateZ180Degrees<T>(this Point3<T> pt) where T : INumber<T> => new Point3<T>(-pt.X, -pt.Y, pt.Z);
+        public static Point3<T> RotateXClockwise<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T> => new Point3<T>(pt.X, -pt.Z, pt.Y);
+        public static Point3<T> RotateXCounterclockwise<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T> => new Point3<T>(pt.X, pt.Z, -pt.Y);
+        public static Point3<T> RotateX180Degrees<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T> => new Point3<T>(pt.X, -pt.Y, -pt.Z);
+        public static Point3<T> RotateYClockwise<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T> => new Point3<T>(-pt.Z, pt.Y, pt.X);
+        public static Point3<T> RotateYCounterclockwise<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T> => new Point3<T>(pt.Z, pt.Y, -pt.X);
+        public static Point3<T> RotateY180Degrees<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T> => new Point3<T>(-pt.X, pt.Y, -pt.Z);
+        public static Point3<T> RotateZClockwise<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T> => new Point3<T>(pt.Y, -pt.X, pt.Z);
+        public static Point3<T> RotateZCounterclockwise<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T> => new Point3<T>(-pt.Y, pt.X, pt.Z);
+        public static Point3<T> RotateZ180Degrees<T>(this Point3<T> pt) where T : INumber<T>, IMinMaxValue<T> => new Point3<T>(-pt.X, -pt.Y, pt.Z);
 
-        public static Point3<T> Rotate<T>(this Point3<T> pt, Point3<T> times) where T : INumber<T>
+        public static Point3<T> Rotate<T>(this Point3<T> pt, Point3<T> times) where T : INumber<T>, IMinMaxValue<T>
         {
             for (T x = T.Zero; x < times.X; x++)
             {

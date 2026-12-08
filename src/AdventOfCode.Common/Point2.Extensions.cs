@@ -9,7 +9,7 @@ namespace AdventOfCode.Common
 {
     public static class Point2Extensions
     {
-        public static IEnumerable<Point2<T>> Adjacent<T>(this Point2<T> pt) where T : INumber<T>
+        public static IEnumerable<Point2<T>> Adjacent<T>(this Point2<T> pt) where T : INumber<T>, IMinMaxValue<T>
         {
             yield return pt - Point2<T>.UnitX;
             yield return pt - Point2<T>.UnitY;
@@ -17,7 +17,7 @@ namespace AdventOfCode.Common
             yield return pt + Point2<T>.UnitY;
         }
 
-        public static IEnumerable<Point2<T>> Adjacent<T>(this Point2<T> pt, Point2<T> bounds) where T : INumber<T>
+        public static IEnumerable<Point2<T>> Adjacent<T>(this Point2<T> pt, Point2<T> bounds) where T : INumber<T>, IMinMaxValue<T>
         {
             if (pt.X > T.Zero) yield return pt - Point2<T>.UnitX;
             if (pt.Y > T.Zero) yield return pt - Point2<T>.UnitY;
@@ -25,7 +25,7 @@ namespace AdventOfCode.Common
             if (pt.Y < bounds.Y - T.One) yield return pt + Point2<T>.UnitY;
         }
 
-        public static IEnumerable<Point2<T>> Surrounding<T>(this Point2<T> pt) where T : INumber<T>
+        public static IEnumerable<Point2<T>> Surrounding<T>(this Point2<T> pt) where T : INumber<T>, IMinMaxValue<T>
         {
             yield return pt - Point2<T>.UnitY - Point2<T>.UnitX; // Top Left
             yield return pt - Point2<T>.UnitY; // Top
@@ -37,7 +37,7 @@ namespace AdventOfCode.Common
             yield return pt - Point2<T>.UnitX; // Left
         }
 
-        public static IEnumerable<Point2<T>> Surrounding<T>(this Point2<T> pt, Point2<T> bounds) where T : INumber<T>
+        public static IEnumerable<Point2<T>> Surrounding<T>(this Point2<T> pt, Point2<T> bounds) where T : INumber<T>, IMinMaxValue<T>
         {
             if (pt.Y > T.Zero)
             {
@@ -56,7 +56,7 @@ namespace AdventOfCode.Common
             if (pt.X > T.Zero) yield return pt - Point2<T>.UnitX; // Left
         }
 
-        public static IEnumerable<Point2<T>> Reachable<T>(this Point2<T> pt, T manhattanDistance) where T : INumber<T>
+        public static IEnumerable<Point2<T>> Reachable<T>(this Point2<T> pt, T manhattanDistance) where T : INumber<T>, IMinMaxValue<T>
         {
             T top = pt.Y - manhattanDistance;
             T bottom = pt.Y + manhattanDistance;
@@ -77,7 +77,7 @@ namespace AdventOfCode.Common
             }
         }
 
-        public static IEnumerable<Point2<T>> Reachable<T>(this Point2<T> pt, T manhattanDistance, Point2<T> bounds) where T : INumber<T>
+        public static IEnumerable<Point2<T>> Reachable<T>(this Point2<T> pt, T manhattanDistance, Point2<T> bounds) where T : INumber<T>, IMinMaxValue<T>
         {
             T top = T.Max(T.Zero, pt.Y - manhattanDistance);
             T bottom = T.Min(bounds.Y - T.One, pt.Y + manhattanDistance);
@@ -98,7 +98,7 @@ namespace AdventOfCode.Common
             }
         }
 
-        public static IEnumerable<Point2<T>> LineTo<T>(this Point2<T> pt, Point2<T> other) where T : INumber<T>
+        public static IEnumerable<Point2<T>> LineTo<T>(this Point2<T> pt, Point2<T> other) where T : INumber<T>, IMinMaxValue<T>
         {
             if (pt.X != other.X && pt.Y != other.Y)
             {
@@ -116,7 +116,7 @@ namespace AdventOfCode.Common
             }
         }
 
-        public static Point2<T> SignToward<T>(this Point2<T> pt, Point2<T> other) where T : INumber<T>
+        public static Point2<T> SignToward<T>(this Point2<T> pt, Point2<T> other) where T : INumber<T>, IMinMaxValue<T>
         {
             return (other - pt).Sign().As<T>();
         }
